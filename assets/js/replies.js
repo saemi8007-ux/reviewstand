@@ -232,6 +232,7 @@ window.ReviewStandReplies = (function () {
     var list = BODIES[tone][group];
     var variant = Math.abs(Number(input.variant) || 0) % list.length;
     var text = tpl(list[variant], ctx);
+    text = text.charAt(0).toUpperCase() + text.slice(1);
 
     return {
       text: text,
