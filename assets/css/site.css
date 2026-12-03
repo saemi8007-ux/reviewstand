@@ -389,6 +389,25 @@ section.block--dark .section-head p { color: rgba(244, 241, 234, 0.66); }
 .plan .btn { margin-top: auto; }
 .plan__fine { font-size: 12.5px; color: var(--muted-2); text-align: center; margin-top: 12px; line-height: 1.5; }
 
+/* pricing comparison strip */
+.pricecompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  max-width: 900px;
+  margin: 38px auto 0;
+}
+.pricecompare > div { background: #fff; padding: 20px 24px; }
+.pricecompare span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.01em; }
+.pricecompare b { font-family: var(--font-display); font-size: 30px; letter-spacing: -0.035em; display: inline-block; margin-top: 4px; }
+.pricecompare small { font-size: 12px; color: var(--muted-2); margin-left: 5px; }
+.pricecompare__us { background: #fdf3ee !important; }
+.pricecompare__us b { color: var(--ember); }
+
 /* faq */
 .faq { max-width: 840px; margin: 0 auto; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
@@ -483,6 +502,7 @@ section.block--dark .section-head p { color: rgba(244, 241, 234, 0.66); }
   .compare td[data-label="ReviewStand"].cell-price::before { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px; }
   .plan { padding: 26px; }
+  .pricecompare { grid-template-columns: 1fr; }
   .header-cta .btn--ghost { display: none; }
 }
 
