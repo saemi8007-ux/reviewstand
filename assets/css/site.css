@@ -485,3 +485,23 @@ section.block--dark .section-head p { color: rgba(244, 241, 234, 0.66); }
   .plan { padding: 26px; }
   .header-cta .btn--ghost { display: none; }
 }
+
+/* Acrylic front lip: sits in front of the card's bottom edge so the card reads
+   as standing in a holder rather than floating. */
+.mockup__scene::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2.2%;
+  width: 70.5%;
+  height: 4.2%;
+  transform: translateX(-50%) rotateX(7deg) rotateY(-12deg) translateZ(52px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(226, 233, 234, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 3px 3px 9px 9px;
+  box-shadow: 0 12px 20px rgba(74, 60, 43, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  z-index: 5;
+  pointer-events: none;
+}
+.mockup--tent .mockup__scene::after,
+.mockup--sticker .mockup__scene::after { display: none; }
