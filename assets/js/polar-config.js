@@ -29,10 +29,10 @@ window.REVIEWSTAND_CONFIG = {
   },
 
   polar: {
-    organizationId: "",
+    organizationId: "3703f1e6-a7ff-4b73-b2a1-d24f030803bf",
     productId: "",
     benefitId: "",
-    checkoutUrl: "",
+    checkoutUrl: "https://buy.polar.sh/polar_cl_iACI67saf9dXKjXHRqav8Ae3do67x29e1D1B94CyW8B",
     customerPortalUrl: "",
 
     /* Public customer-portal endpoints. Safe to call from a browser. */

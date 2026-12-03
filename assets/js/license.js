@@ -12,7 +12,7 @@ window.ReviewStandLicense = (function () {
   var STORE = "reviewstand.license.v1";
 
   function configured() {
-    return !!(POLAR.organizationId && POLAR.productId);
+    return !!POLAR.organizationId;
   }
 
   function checkoutUrl() {
