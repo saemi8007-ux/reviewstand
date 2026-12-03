@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — ReviewStand</title>
+<meta name="description" content="How ReviewStand handles your data: no accounts, no analytics, no review text leaving your browser.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reviewstand/privacy.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .legal { max-width: 760px; margin: 0 auto; padding: 72px 0 90px; }
+  .legal h1 { font-size: clamp(34px, 4vw, 46px); margin-bottom: 10px; }
+  .legal .updated { color: var(--muted-2); font-size: 13.5px; margin-bottom: 40px; }
+  .legal h2 { font-size: 21px; margin: 38px 0 10px; letter-spacing: -0.02em; }
+  .legal p, .legal li { color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
+  .legal p + p { margin-top: 10px; }
+  .legal ul { padding-left: 20px; margin: 10px 0 0; }
+  .legal li { margin-bottom: 6px; }
+  .legal a { color: var(--ember); text-decoration: underline; text-underline-offset: 3px; }
+  .legal .callout { background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 22px 0; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="./"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>ReviewStand</a>
+    <div class="header-cta"><a class="btn btn--ghost btn--sm" href="app/">Open the studio</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="legal">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated 3 December 2026</p>
+
+    <div class="callout">
+      <p><b>The short version:</b> there is no account, no analytics script and no server that receives your stand or your reviews. Everything you type is processed in your browser and saved only in your browser's own storage.</p>
+    </div>
+
+    <h2>What stays on your device</h2>
+    <ul>
+      <li><b>Your stand design</b> — business name, review link, copy, colours and logo are rendered by JavaScript in your browser. They are not uploaded anywhere.</li>
+      <li><b>Customer review text</b> — reviews pasted into the reply assistant are matched against a local word list and assembled into a reply. The text is never transmitted.</li>
+      <li><b>Draft and license</b> — the studio keeps your last draft in <code>localStorage</code> and, if you activate Pro, the license record Polar returns. Clearing site data removes both; re-enter your key to restore Pro.</li>
+    </ul>
+
+    <h2>Payments</h2>
+    <p>Pro is sold through <a href="https://polar.sh/legal/privacy" target="_blank" rel="noopener">Polar</a>, which acts as merchant of record. When you check out, Polar receives the details you enter on its own checkout page — your email, country, card details and tax information. ReviewStand never sees or stores card data. Polar's privacy policy governs that processing.</p>
+    <p>When you activate a license key, your browser sends the key and our Polar organisation ID to <code>api.polar.sh</code> using Polar's public customer-portal endpoint. Polar returns the key's status and expiry. No stand content, review text or file name is included in that request.</p>
+
+    <h2>Hosting</h2>
+    <p>This site is served as static files by GitHub Pages. GitHub may record standard web-server information such as IP address, browser and requested page for security and abuse prevention, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>. We do not add analytics, advertising pixels, social embeds or third-party fonts — the fonts are served from this domain.</p>
+
+    <h2>Links you create</h2>
+    <p>Your QR code contains the Google review link you supply. Scanning it opens Google in the customer's browser; what Google does with that visit is covered by Google's own privacy policy. We do not operate a redirect or a shortener.</p>
+
+    <h2>Children</h2>
+    <p>ReviewStand is a business tool and is not directed at children under 16.</p>
+
+    <h2>Your choices</h2>
+    <p>You can clear your draft and license at any time by deactivating in the <a href="app/#plan">Plan</a> tab and clearing site data in your browser. For any privacy question or a deletion request, email <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the date above changes with it. Material changes will be noted on this page before they take effect.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-base" style="margin-top:0;border-top:0">
+    <span>© 2026 ReviewStand.</span>
+    <span><a href="./">Home</a> · <a href="terms.html">Terms</a> · <a href="app/">Studio</a></span>
+  </div>
+</footer>
+</body>
+</html>

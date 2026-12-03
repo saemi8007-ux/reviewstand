@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReviewStand Studio — build your review stand</title>
+<meta name="description" content="Build a print-ready Google review stand in minutes: live QR code, four designs, 300 DPI exports and an AI-style reply assistant that runs in your browser.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reviewstand/app/">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ReviewStand Studio — build your review stand">
+<meta property="og:description" content="Four print formats, a real scannable QR code, and a reply assistant that keeps customer reviews on your device.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reviewstand/app/">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reviewstand/assets/img/og.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="wrap appbar__inner">
+    <a class="brand" href="../"><span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+    </span>ReviewStand</a>
+    <div class="appbar__tabs" role="tablist" aria-label="Studio sections">
+      <button class="appbar__tab is-active" data-tab="build" role="tab" aria-selected="true">Stand builder</button>
+      <button class="appbar__tab" data-tab="reply" role="tab" aria-selected="false">Reply assistant</button>
+      <button class="appbar__tab" data-tab="scripts" role="tab" aria-selected="false">Script packs</button>
+      <button class="appbar__tab" data-tab="plan" role="tab" aria-selected="false">Plan</button>
+    </div>
+    <div class="appbar__right">
+      <span class="plan-badge" id="planBadge"><i></i><span id="planBadgeText">Free plan</span></span>
+      <button class="btn btn--primary btn--sm" id="unlockBtn">Unlock Pro · $29</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== BUILD ==================== -->
+<main id="tab-build" class="studio" role="tabpanel">
+  <section class="panel-form" aria-label="Stand settings">
+    <div class="panel-head">
+      <h1>Build your stand</h1>
+      <p>Everything updates live. Nothing leaves this browser.</p>
+    </div>
+
+    <div class="field">
+      <label for="fBusiness">Business name</label>
+      <input id="fBusiness" class="input" type="text" maxlength="60" placeholder="Lumina Hair Studio" autocomplete="organization">
+    </div>
+
+    <div class="field">
+      <label for="fLink">Google review link</label>
+      <div class="input-group">
+        <input id="fLink" class="input" type="text" placeholder="https://g.page/r/… or ChIJ…" spellcheck="false">
+        <button class="btn btn--ghost btn--sm" id="linkHelpBtn" type="button">Find it</button>
+      </div>
+      <div class="helper" id="linkStatus" aria-live="polite">
+        <div class="helper__status" id="linkStatusInner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <span>Paste a review link, a Place ID, or any Google Maps link.</span>
+        </div>
+      </div>
+
+      <div class="helper" id="linkHelper" hidden>
+        <strong style="font-family:var(--font-display);font-size:13px">Get the direct link in 60 seconds</strong>
+        <ol class="helper__steps">
+          <li>Open <a href="https://business.google.com/reviews" target="_blank" rel="noopener">Google Business Profile</a> → <b>Ask for reviews</b> → copy the link (it starts with <code>g.page/r/</code>).</li>
+          <li>No profile access? Search your shop on Google Maps, then use <b>Share → Copy link</b> and paste it above — we convert it.</li>
+          <li>Only have a business name? Search Maps below, open your listing, and copy the link from the address bar.</li>
+        </ol>
+        <div class="input-group" style="margin-top:10px">
+          <input id="fCity" class="input" type="text" placeholder="City (optional)" aria-label="City">
+          <button class="btn btn--ghost btn--sm" id="mapsSearchBtn" type="button">Search Maps</button>
+        </div>
+        <p class="field__hint" id="mapsHint">We open Google Maps in a new tab — no data is sent anywhere from this page.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="fHeadline">Headline</label>
+      <input id="fHeadline" class="input" type="text" maxlength="70" placeholder="Loved your visit?">
+    </div>
+
+    <div class="field">
+      <label for="fSubline">Supporting line</label>
+      <textarea id="fSubline" class="textarea" maxlength="140" placeholder="Scan the code to leave a Google review — it takes 30 seconds."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="fFooter">Footer line</label>
+      <input id="fFooter" class="input" type="text" maxlength="70" placeholder="Thank you for supporting a small business.">
+    </div>
+
+    <div class="field">
+      <div class="field__label">Design</div>
+      <div class="theme-grid" id="themeGrid" role="group" aria-label="Stand theme">
+        <button class="theme-btn" data-theme="minimal" type="button" aria-pressed="false"><canvas width="150" height="225"></canvas><span>Minimal</span></button>
+        <button class="theme-btn" data-theme="salon" type="button" aria-pressed="false"><canvas width="150" height="225"></canvas><span>Warm Salon</span></button>
+        <button class="theme-btn" data-theme="clinic" type="button" aria-pressed="false"><canvas width="150" height="225"></canvas><span>Clinic Clean</span></button>
+        <button class="theme-btn" data-theme="boutique" type="button" aria-pressed="false"><canvas width="150" height="225"></canvas><span>Boutique</span></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="row-2">
+        <div>
+          <label for="fColorText">Brand color</label>
+          <div class="color-field">
+            <input id="fColor" type="color" value="#bd6f4d" aria-label="Brand color">
+            <input id="fColorText" type="text" value="#bd6f4d" maxlength="7" spellcheck="false">
+          </div>
+        </div>
+        <div>
+          <div class="field__label">Logo <span style="font-weight:400;color:var(--muted-2)">(optional)</span></div>
+          <label class="logo-drop" id="logoDrop" for="fLogo">
+            <div id="logoPreview"><strong>Upload logo</strong><span>PNG, JPG or SVG</span></div>
+            <input id="fLogo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+          </label>
+        </div>
+      </div>
+      <div class="swatches" id="swatches" aria-label="Color suggestions">
+        <button class="swatch" data-color="#12161a" style="background:#12161a" title="Ink" type="button"></button>
+        <button class="swatch" data-color="#bd6f4d" style="background:#bd6f4d" title="Terracotta" type="button"></button>
+        <button class="swatch" data-color="#0f8a8a" style="background:#0f8a8a" title="Teal" type="button"></button>
+        <button class="swatch" data-color="#2f5d50" style="background:#2f5d50" title="Pine" type="button"></button>
+        <button class="swatch" data-color="#c7a767" style="background:#c7a767" title="Gold" type="button"></button>
+        <button class="swatch" data-color="#b04a72" style="background:#b04a72" title="Rose" type="button"></button>
+        <button class="swatch" data-color="#3355a8" style="background:#3355a8" title="Blue" type="button"></button>
+      </div>
+      <div class="field__hint"><button class="logo-clear" id="matchColorBtn" type="button" style="margin-top:8px">Match color from logo</button></div>
+      <label style="display:flex;gap:9px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink-2);cursor:pointer">
+        <input id="fQrColor" type="checkbox" style="width:16px;height:16px;accent-color:var(--ember)">
+        Tint the QR modules with my brand color
+      </label>
+    </div>
+  </section>
+
+  <section class="panel-preview" aria-label="Live preview and export">
+    <div class="format-tabs" id="formatTabs" role="tablist" aria-label="Print format">
+      <button class="format-tab is-active" data-format="card" type="button">Counter card<small>4 × 6 in</small></button>
+      <button class="format-tab" data-format="a5" type="button">A5 stand<small>148 × 210 mm</small></button>
+      <button class="format-tab" data-format="tent" type="button">Table tent<small>6 × 4 in panel</small></button>
+      <button class="format-tab" data-format="sticker" type="button">Sticker<small>4 in round</small></button>
+    </div>
+
+    <div class="preview-toolbar">
+      <div class="seg" id="viewToggle" role="group" aria-label="Preview mode">
+        <button data-view="mockup" class="is-active" type="button">On the counter</button>
+        <button data-view="flat" type="button">Flat artwork</button>
+      </div>
+      <span class="preview-meta" id="previewMeta">Counter card · 4 × 6 in · 300 DPI</span>
+    </div>
+
+    <div class="preview-stage" id="stageMock">
+      <div class="mockup mockup--stand" data-mock="stand">
+        <div class="mockup__scene">
+          <div class="mockup__holder"></div>
+          <div class="mockup__shadow"></div>
+          <div class="mockup__card">
+            <canvas id="cvStand" width="1200" height="1800"></canvas>
+            <div class="mockup__gloss"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup mockup--tent" data-mock="tent" hidden>
+        <div class="mockup__scene">
+          <div class="mockup__shadow"></div>
+          <div class="mockup__card">
+            <canvas id="cvTent" width="1800" height="1200"></canvas>
+            <div class="mockup__gloss"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup mockup--sticker" data-mock="sticker" hidden>
+        <div class="mockup__scene">
+          <div class="mockup__shadow"></div>
+          <div class="mockup__card">
+            <canvas id="cvSticker" width="1200" height="1200"></canvas>
+            <div class="mockup__gloss"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-stage" id="stageFlat" hidden>
+      <div class="flatview"><canvas id="cvFlat" width="1200" height="1800"></canvas></div>
+    </div>
+
+    <div class="export-bar">
+      <div class="export-row">
+        <button class="btn btn--primary" id="btnPng" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Download PNG
+        </button>
+        <button class="btn btn--ghost" id="btnSvg" type="button">SVG <span class="pro-tag">PRO</span></button>
+        <button class="btn btn--ghost" id="btnPrint" type="button">Print / PDF <span class="pro-tag">PRO</span></button>
+      </div>
+      <p class="export-note" id="exportNote">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span id="exportNoteText">Free exports include a small footer credit. Pro removes it and adds SVG + print sheets.</span>
+      </p>
+      <p class="export-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <span id="printSpec">4 × 6 in at 300 DPI · 1200 × 1800 px</span>
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== REPLY ==================== -->
+<main id="tab-reply" class="workspace-section" role="tabpanel" hidden>
+  <section class="block block--tight">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="eyebrow">Reply assistant</span>
+        <h1>Turn a review into a reply you'd be proud to post.</h1>
+        <p>Paste the review, pick a tone, and copy the result. Runs entirely in your browser — customer text never touches a server.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card__body">
+          <div class="tool-grid">
+            <div>
+              <div class="field">
+                <label for="rvReview">The review</label>
+                <textarea id="rvReview" class="textarea" style="min-height:130px" placeholder="Paste the customer's Google review here…"></textarea>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="rvName">Customer name <span style="font-weight:400;color:var(--muted-2)">(optional)</span></label>
+                  <input id="rvName" class="input" type="text" placeholder="Sarah">
+                </div>
+                <div class="field">
+                  <div class="field__label">Rating</div>
+                  <div class="stars-input" id="rvStars" role="group" aria-label="Rating">
+                    <button type="button" data-star="1" aria-label="1 star"></button>
+                    <button type="button" data-star="2" aria-label="2 stars"></button>
+                    <button type="button" data-star="3" aria-label="3 stars"></button>
+                    <button type="button" data-star="4" aria-label="4 stars"></button>
+                    <button type="button" data-star="5" aria-label="5 stars"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field__label">Tone</div>
+                <div class="tone-chips" id="rvTones" role="group" aria-label="Tone">
+                  <button class="chip is-active" data-tone="warm" type="button">Warm</button>
+                  <button class="chip" data-tone="professional" type="button">Professional</button>
+                  <button class="chip" data-tone="concise" type="button">Concise</button>
+                  <button class="chip" data-tone="recovery" type="button">Recovery</button>
+                </div>
+                <p class="field__hint" id="toneHint">Friendly and personal — best for most reviews.</p>
+              </div>
+              <button class="btn btn--primary btn--block" id="btnGenerate" type="button">Generate reply</button>
+              <p class="field__hint" id="generateHint">Reply generator is a Pro feature. Free users get the three starter replies below.</p>
+            </div>
+
+            <div class="lock" id="replyLock">
+              <div class="reply-out lock__content">
+                <div class="reply-out__text" id="rvOutput">No reply yet.</div>
+                <div class="reply-out__bar">
+                  <button class="btn btn--dark btn--sm" type="button">Copy reply</button>
+                  <button class="btn btn--ghost btn--sm" type="button">Regenerate</button>
+                  <span class="reply-out__meta">0 characters</span>
+                </div>
+              </div>
+              <div class="lock__veil" id="replyVeil">
+                <div>
+                  <h3>Reply assistant is Pro</h3>
+                  <p>Four tones, low-star recovery wording, and a reply you can paste straight into Google — $29 once.</p>
+                  <button class="btn btn--primary btn--sm" data-unlock type="button">Unlock Pro</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detected" id="rvTags" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="tool-card" style="margin-top:24px">
+        <div class="tool-card__body">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+            <h2 style="font-size:20px">Free starter replies</h2>
+            <span style="font-size:12.5px;color:var(--muted-2)">Copy any of these without a license</span>
+          </div>
+          <div class="starter-list" id="starterList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== SCRIPTS ==================== -->
+<main id="tab-scripts" class="workspace-section" role="tabpanel" hidden>
+  <section class="block block--tight">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="eyebrow">Script packs</span>
+        <h1>What to say when you ask for the review.</h1>
+        <p>Word-for-word scripts for the counter, text, email and receipts — written per industry, ready to copy.</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-card__body">
+          <div class="industry-tabs" id="industryTabs" role="tablist" aria-label="Industry"></div>
+          <p class="field__hint" id="industryNote" style="margin:-10px 0 20px"></p>
+          <div class="lock" id="scriptsLock">
+            <div class="lock__content">
+              <div class="script-grid" id="scriptGrid"></div>
+            </div>
+            <div class="lock__veil" id="scriptsVeil">
+              <div>
+                <h3>Script packs are Pro</h3>
+                <p>16 scripts across salons, dental, pet grooming and cafés — the exact words that get the review, without sounding pushy.</p>
+                <button class="btn btn--primary btn--sm" data-unlock type="button">Unlock Pro · $29</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== PLAN ==================== -->
+<main id="tab-plan" class="workspace-section" role="tabpanel" hidden>
+  <section class="block block--tight">
+    <div class="wrap">
+      <div class="tool-head">
+        <span class="eyebrow">Your plan</span>
+        <h1>One payment. No subscription.</h1>
+        <p>Pro unlocks watermark-free PNG and SVG, print sheets and the reply assistant for every business on this browser.</p>
+      </div>
+
+      <div class="license-box">
+        <div class="card" style="padding:30px">
+          <div class="plan-badge" id="planBadge2" style="margin-bottom:14px"><i></i><span id="planBadgeText2">Free plan</span></div>
+          <h3 style="font-size:22px;margin-bottom:8px">ReviewStand Pro</h3>
+          <p style="color:var(--muted);font-size:14.5px;margin-bottom:18px">$29 once, per business owner — not per month. Covers every stand and every format on this browser.</p>
+          <div id="licenseActive" hidden>
+            <div class="license-status ok" id="licenseActiveText">Pro is active on this browser.</div>
+            <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+              <button class="btn btn--ghost btn--sm" id="btnPortal" type="button">Manage billing</button>
+              <button class="btn btn--ghost btn--sm" id="btnDeactivate" type="button">Deactivate this browser</button>
+            </div>
+          </div>
+          <div id="licenseInactive">
+            <button class="btn btn--primary btn--block" id="btnCheckout" type="button">Continue to secure checkout</button>
+            <p class="field__hint" style="text-align:center" id="checkoutHint">Checkout by Polar. Card details never touch this site. 14-day money-back guarantee.</p>
+            <div style="margin-top:22px;padding-top:20px;border-top:1px solid var(--line)">
+              <label for="fKey" style="font-family:var(--font-display);font-size:13px;font-weight:700">Already have a license key?</label>
+              <div class="license-row" style="margin-top:8px">
+                <input id="fKey" class="input" type="text" placeholder="Paste your Polar license key" spellcheck="false" autocomplete="off">
+                <button class="btn btn--dark" id="btnActivate" type="button">Activate</button>
+              </div>
+              <div class="license-status info" id="licenseMsg">Keys are validated with Polar and stored only in this browser.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;background:var(--paper);border-color:var(--line)">
+          <h4 style="font-family:var(--font-display);font-size:15px;margin-bottom:10px">What you get with Pro</h4>
+          <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px;color:var(--ink-2)">
+            <li>— Watermark-free 300 DPI PNG, SVG and print sheets</li>
+            <li>— Four print formats: counter card, A5 stand, table tent, round sticker</li>
+            <li>— Reply assistant with Warm, Professional, Concise and Recovery tones</li>
+            <li>— 16 industry scripts for salons, dental, pet grooming and cafés</li>
+            <li>— Works offline once loaded; no account, no monthly fee</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- unlock modal -->
+<div class="modal" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__dialog">
+    <button class="modal__close" data-close type="button" aria-label="Close">×</button>
+    <span class="eyebrow">One-time purchase</span>
+    <h3 id="unlockTitle" style="margin-top:8px">ReviewStand Pro</h3>
+    <p class="modal__lede">Everything you need to run review stands for your business — paid once, not monthly.</p>
+    <div class="modal__price">$29 <span>once · no subscription</span></div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Watermark-free PNG, SVG and print-ready sheets</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Counter card, A5 stand, table tent and round sticker</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Reply assistant with four tones, including low-star recovery</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>16 industry scripts for counter, text, email and receipts</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Yours to keep — even if we disappear tomorrow</li>
+    </ul>
+    <button class="btn btn--primary btn--block btn--lg" id="modalCheckout" type="button">Continue to checkout</button>
+    <p class="modal__fine" id="modalCheckoutHint">Secure checkout by Polar · 14-day money-back guarantee</p>
+    <div style="text-align:center;margin-top:14px">
+      <button class="logo-clear" id="modalKeyLink" type="button">I already have a key</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+<style id="printStyle"></style>
+
+<footer class="site-footer" style="padding:26px 0;margin-top:0">
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted-2)">
+    <span>© 2026 ReviewStand. Prices in USD.</span>
+    <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../#faq">FAQ</a></span>
+  </div>
+</footer>
+
+<script src="../assets/js/qrcode-generator.js"></script>
+<script src="../assets/js/polar-config.js"></script>
+<script src="../assets/js/license.js"></script>
+<script src="../assets/js/stand.js"></script>
+<script src="../assets/js/replies.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

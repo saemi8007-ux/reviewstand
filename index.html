@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReviewStand — Google review stands that turn customers into reviews</title>
+<meta name="description" content="Design a print-ready Google review stand in minutes: real QR code, four formats, 300 DPI exports and a review reply assistant. $29 once — no monthly fee, no account.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reviewstand/">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ReviewStand — turn happy customers into Google reviews">
+<meta property="og:description" content="A beautiful scan-and-review stand you print yourself. $29 once, not $399 a month.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reviewstand/">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reviewstand/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ReviewStand",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Build print-ready Google review QR stands and answer reviews with a private reply assistant.",
+  "url": "https://saemi8007-ux.github.io/reviewstand/",
+  "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "category": "one-time" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Do I need a Google Business Profile?","acceptedAnswer":{"@type":"Answer","text":"Yes. ReviewStand turns your review link into a QR code, and that link comes from your Google Business Profile. The studio walks you through finding it in about a minute, and accepts a Place ID or any Google Maps link if you do not have profile access."}},
+    {"@type":"Question","name":"Will the QR code actually scan?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code is generated in your browser at high error correction and exported at 300 DPI. Test it with your phone camera before printing — that takes five seconds and is the only check that matters."}},
+    {"@type":"Question","name":"Is this a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. ReviewStand Pro is a one-time $29 payment. There is no monthly fee, no per-location fee and no account to maintain. Free features stay free."}},
+    {"@type":"Question","name":"Where is my customer review text stored?","acceptedAnswer":{"@type":"Answer","text":"Nowhere. The reply assistant runs entirely in your browser, so pasted reviews never reach a server. Your stand design is also rendered locally."}},
+    {"@type":"Question","name":"What do I get for free?","acceptedAnswer":{"@type":"Answer","text":"The full stand builder, all four designs, the live QR preview, a watermark PNG export and three starter replies for answering reviews."}},
+    {"@type":"Question","name":"What is the refund policy?","acceptedAnswer":{"@type":"Answer","text":"Email us within 14 days of purchase and we refund the $29 in full, no questions asked."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
+      ReviewStand
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#formats">Formats</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn--ghost btn--sm" href="#pricing">Pricing</a>
+      <a class="btn btn--primary btn--sm" href="app/">Open the studio</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <div class="price-pill">
+        <b>$29 once</b> not $399 a month
+      </div>
+      <h1>Turn happy customers into <em>Google reviews</em> before they leave the counter.</h1>
+      <p class="hero__lede">
+        Design a review stand with a real, scannable QR code, print it at home or at a copy shop, and answer the
+        reviews that come in — in four tones, written in your browser.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="app/">Build my stand — free</a>
+        <a class="btn btn--ghost btn--lg" href="#formats">See the four designs</a>
+      </div>
+      <div class="hero__note">
+        <span><i class="dot-ok"></i>No account, no card</span>
+        <span><i class="dot-ok"></i>300 DPI print files</span>
+        <span><i class="dot-ok"></i>Reviews never leave your browser</span>
+      </div>
+    </div>
+    <div class="hero__art">
+      <div class="mockup mockup--stand" aria-label="Preview of a ReviewStand counter card in an acrylic holder">
+        <div class="mockup__scene">
+          <div class="mockup__holder"></div>
+          <div class="mockup__shadow"></div>
+          <div class="mockup__card">
+            <canvas id="heroCanvas" width="1200" height="1800"></canvas>
+            <div class="mockup__gloss"></div>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:12.5px;color:var(--muted-2);margin-top:14px">The Warm Salon design, 4 × 6 in counter card. Sample business.</p>
+    </div>
+  </div>
+</section>
+
+<div class="trustbar">
+  <div class="wrap trustbar__inner">
+    <div class="trustbar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Real QR codes, tested in-browser</div>
+    <div class="trustbar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>One payment, no subscription</div>
+    <div class="trustbar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Your reviews stay on your device</div>
+    <div class="trustbar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>14-day money-back guarantee</div>
+  </div>
+</div>
+
+<section class="block block--white" id="why">
+  <div class="wrap">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">The cheapest marketing you own</span>
+      <h2>Your next customer reads your reviews before they read your prices.</h2>
+      <p>Most happy customers would happily leave a review — they just never get asked at the right moment. A stand on the counter asks for you, every single time.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card step">
+        <div class="step__num">1</div>
+        <h3>They loved the visit</h3>
+        <p>They are still smiling at the counter, holding the receipt, admiring the result. This is the thirty seconds that matter.</p>
+      </div>
+      <div class="card step">
+        <div class="step__num">2</div>
+        <h3>The stand asks</h3>
+        <p>One clear line and a QR code. No app, no login, no tablet to buy — their camera opens the Google review form.</p>
+      </div>
+      <div class="card step">
+        <div class="step__num">3</div>
+        <h3>You reply well</h3>
+        <p>Paste the review, pick a tone, copy the reply. Future customers see an owner who answers — that is what sells.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block block--cream" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From blank page to counter in about ten minutes.</h2>
+      <p>No design software, no print vendor, no monthly platform. Everything happens in one browser tab.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Add your review link</h3>
+        <p>Paste your Google review link, a Place ID, or any Maps URL. The studio converts it and builds the QR code live.</p>
+      </div>
+      <div class="card">
+        <h3>2. Make it yours</h3>
+        <p>Business name, headline, brand color, logo. Four designs — Minimal, Warm Salon, Clinic Clean and Dark Boutique.</p>
+      </div>
+      <div class="card">
+        <h3>3. Print and place</h3>
+        <p>Download a 300 DPI PNG, or the SVG and print sheet on Pro. Counter card, A5 stand, table tent or round sticker.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block block--white" id="formats">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Four formats, one design</span>
+      <h2>Print for the counter, the table, the mirror, the till.</h2>
+      <p>Change format and the layout adapts — the QR, the copy and your brand stay consistent. Every file is 300 DPI.</p>
+    </div>
+    <div class="grid-4">
+      <article class="card format-card">
+        <div class="format-card__art"><canvas id="fmtCard"></canvas></div>
+        <div class="format-card__meta"><h3>Counter card</h3><span>4 × 6 in</span></div>
+        <p style="font-size:13.5px;color:var(--muted)">Fits a standard acrylic holder on the front desk.</p>
+      </article>
+      <article class="card format-card">
+        <div class="format-card__art"><canvas id="fmtA5"></canvas></div>
+        <div class="format-card__meta"><h3>A5 stand</h3><span>148 × 210 mm</span></div>
+        <p style="font-size:13.5px;color:var(--muted)">Bigger presence for salons, clinics and waiting rooms.</p>
+      </article>
+      <article class="card format-card">
+        <div class="format-card__art"><canvas id="fmtTent" class="is-wide"></canvas></div>
+        <div class="format-card__meta"><h3>Table tent</h3><span>6 × 4 in</span></div>
+        <p style="font-size:13.5px;color:var(--muted)">Folded sheet, two faces — made for café tables.</p>
+      </article>
+      <article class="card format-card">
+        <div class="format-card__art"><canvas id="fmtSticker" class="is-round"></canvas></div>
+        <div class="format-card__meta"><h3>Sticker</h3><span>4 in round</span></div>
+        <p style="font-size:13.5px;color:var(--muted)">On the mirror, the till, the door — wherever they pay.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block block--cream" id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">An honest comparison</span>
+      <h2>Podium and Birdeye are platforms. This is a stand and a reply tool.</h2>
+      <p>If you need automated texts, a shared inbox and payments, buy the platform. If you need reviews from the customers already in front of you, $29 once is enough.</p>
+    </div>
+    <div class="compare">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:34%">&nbsp;</th>
+            <th>Podium</th>
+            <th>Birdeye</th>
+            <th class="col-us">ReviewStand</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Price</td>
+            <td data-label="Podium" class="cell-price">$399<small>per month, Core plan</small></td>
+            <td data-label="Birdeye" class="cell-price">$299<small>reported, per location / month</small></td>
+            <td data-label="ReviewStand" class="cell-price col-us">$29<small>once. $0 per month.</small></td>
+          </tr>
+          <tr>
+            <td>Contract</td>
+            <td data-label="Podium">12 months, billed annually</td>
+            <td data-label="Birdeye">12 months, quote-based</td>
+            <td data-label="ReviewStand" class="col-us">None</td>
+          </tr>
+          <tr>
+            <td>Print-ready stand designs</td>
+            <td data-label="Podium" class="no">No</td>
+            <td data-label="Birdeye" class="no">No</td>
+            <td data-label="ReviewStand" class="col-us yes">Yes — 4 formats, 300 DPI</td>
+          </tr>
+          <tr>
+            <td>Reply drafting</td>
+            <td data-label="Podium">AI replies on Pro</td>
+            <td data-label="Birdeye">AI assisted</td>
+            <td data-label="ReviewStand" class="col-us yes">4 tones, runs locally</td>
+          </tr>
+          <tr>
+            <td>Automated review requests by text / email</td>
+            <td data-label="Podium" class="yes">Yes</td>
+            <td data-label="Birdeye" class="yes">Yes</td>
+            <td data-label="ReviewStand" class="no">No — this is the honest trade-off</td>
+          </tr>
+          <tr>
+            <td>Account required</td>
+            <td data-label="Podium">Yes, sales demo</td>
+            <td data-label="Birdeye">Yes, sales demo</td>
+            <td data-label="ReviewStand" class="col-us yes">No</td>
+          </tr>
+          <tr>
+            <td>Customer review text leaves your device</td>
+            <td data-label="Podium">Yes</td>
+            <td data-label="Birdeye">Yes</td>
+            <td data-label="ReviewStand" class="col-us yes">No</td>
+          </tr>
+          <tr>
+            <td>Time to first stand</td>
+            <td data-label="Podium">Days, after onboarding</td>
+            <td data-label="Birdeye">Days, after onboarding</td>
+            <td data-label="ReviewStand" class="col-us yes">About 10 minutes</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="compare__note">
+        Competitor prices read from public pricing pages and dated third-party reports in December 2026: Podium lists Core at $399/month and Pro at $599/month; Birdeye is quote-only, with reported entry around $299 per location per month on a 12-month term. Prices and terms change — confirm with each vendor before you buy.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="block block--white" id="reply">
+  <div class="wrap grid-2">
+    <div>
+      <span class="eyebrow">Reply assistant</span>
+      <h2 style="font-size:clamp(30px,3.6vw,46px);margin:14px 0 16px">The five-star review is easy. The two-star one keeps owners up at night.</h2>
+      <p style="color:var(--muted);font-size:17px;margin-bottom:22px">
+        Paste any review and choose how you want to sound. The assistant picks up what the customer mentioned — the
+        colour, the wait, the hygienist — and writes a reply that answers it. Low ratings switch to recovery wording
+        that owns the problem without promising things you cannot deliver.
+      </p>
+      <ul style="list-style:none;padding:0;margin:0 0 26px;display:grid;gap:11px;font-size:15.5px;color:var(--ink-2)">
+        <li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f7b6c" stroke-width="2.4" style="flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg>Warm, Professional, Concise and Recovery tones</li>
+        <li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f7b6c" stroke-width="2.4" style="flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg>Reads the review for what was praised and what went wrong</li>
+        <li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f7b6c" stroke-width="2.4" style="flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg>Never invents refunds, staff names or promises</li>
+        <li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f7b6c" stroke-width="2.4" style="flex:none;margin-top:3px"><path d="M20 6L9 17l-5-5"/></svg>Nothing is uploaded — customer text stays in the tab</li>
+      </ul>
+      <a class="link-arrow" href="app/#reply">Try it in the studio →</a>
+    </div>
+    <div class="card" style="padding:26px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span style="font-size:12px;color:var(--muted-2);font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Review · 2 stars</span>
+        <span style="color:var(--gold);letter-spacing:2px">★★☆☆☆</span>
+      </div>
+      <p style="font-size:14.5px;color:var(--ink-2);line-height:1.6;border-left:3px solid var(--line);padding-left:14px;margin-bottom:20px">
+        “The colour is lovely but I waited almost forty minutes past my appointment and nobody told me what was happening.”
+      </p>
+      <div style="font-size:12px;color:var(--muted-2);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px">Recovery reply · generated</div>
+      <p style="font-size:14.5px;color:var(--ink);line-height:1.65;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px">
+        Sarah, thank you for telling us, and I’m sorry about the wait you had. That is not the experience we want
+        anyone to have. We would like to make it right — please reply to this review or contact us directly and ask
+        for the manager, and we will take care of it. <span style="color:var(--muted)">— The Lumina Hair Studio team</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="block block--cream" id="pricing">
+  <div class="wrap">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">Pricing</span>
+      <h2>Pay once. Print forever.</h2>
+      <p>No seat counts, no location fees, no renewal email in eleven months.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="plan__sub">Build and preview everything before you pay.</p>
+        <div class="plan__price">$0</div>
+        <p class="plan__sub">No account, no card.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Full stand builder and live QR preview</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>All four designs and formats</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>PNG download with a small footer credit</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>3 starter replies for answering reviews</li>
+        </ul>
+        <a class="btn btn--ghost btn--block" href="app/">Start free</a>
+        <p class="plan__fine">Free forever. Upgrade only when you want to print without the credit.</p>
+      </div>
+
+      <div class="plan plan--pro">
+        <span class="plan__tag">One payment</span>
+        <h3>Pro</h3>
+        <p class="plan__sub">Everything, for one business owner — for good.</p>
+        <div class="plan__price">$29 <span>once</span></div>
+        <p class="plan__sub">No subscription. No per-location fee.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Watermark-free 300 DPI PNG</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Vector SVG + print sheets (fold lines included)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Reply assistant with four tones</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>16 industry scripts (salon, dental, pets, café)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Unlimited stands and reprints on this browser</li>
+        </ul>
+        <a class="btn btn--primary btn--block btn--lg" href="app/#plan">Get Pro — $29</a>
+        <p class="plan__fine">Secure checkout by Polar · 14-day money-back guarantee</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block block--white" id="faq">
+  <div class="wrap">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">Questions</span>
+      <h2>What owners ask before buying.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do I need a Google Business Profile?</summary>
+        <div class="faq__body"><p>Yes — the QR code opens your Google review form, and that link comes from your Business Profile. The studio walks you through finding it in about a minute, and it also accepts a Place ID or any Google Maps URL if you do not have profile access.</p></div>
+      </details>
+      <details>
+        <summary>Will the QR code actually scan?</summary>
+        <div class="faq__body"><p>Yes. The code is generated in your browser with high error correction and exported at 300 DPI. Test it with your phone camera before printing — five seconds, and it is the only check that matters.</p></div>
+      </details>
+      <details>
+        <summary>Is this really a one-time payment?</summary>
+        <div class="faq__body"><p>Yes. $29 once, no subscription, no per-location fee, no account. Your license works on your browser and survives as long as the browser does. Free features stay free.</p></div>
+      </details>
+      <details>
+        <summary>What exactly do I get for free?</summary>
+        <div class="faq__body"><p>The full builder, all four designs, the live QR preview, a PNG with a small footer credit, and three starter replies you can copy for your reviews. Pro removes the credit and adds SVG, print sheets, the reply assistant and the script packs.</p></div>
+      </details>
+      <details>
+        <summary>Where does my customer review text go?</summary>
+        <div class="faq__body"><p>Nowhere. The reply assistant runs entirely in your browser — pasted reviews are never sent to a server, ours or anyone else's. The stand is rendered locally too, which is also why the app keeps working after the page has loaded.</p></div>
+      </details>
+      <details>
+        <summary>Can I use it for more than one business?</summary>
+        <div class="faq__body"><p>Yes. A license covers every stand you build on that browser. Multi-location owners typically print a different stand per site — change the name and link and export again.</p></div>
+      </details>
+      <details>
+        <summary>How should I print it?</summary>
+        <div class="faq__body"><p>Print at 100% scale on 250–350 gsm card stock, matte finish. For the table tent, print the 6 × 8 in sheet and fold once at 4 in. Any home printer or copy shop works; the print dialog also gives you a PDF for a professional print shop.</p></div>
+      </details>
+      <details>
+        <summary>What if it is not for me?</summary>
+        <div class="faq__body"><p>Email <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a> within 14 days of purchase and we refund the $29 in full. No forms, no questions.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block block--tight">
+  <div class="wrap">
+    <div class="ctaband">
+      <div>
+        <h2>Your next review is standing at your counter right now.</h2>
+        <p>Build the stand in ten minutes, print it this afternoon, and have it on the desk before the next customer walks in.</p>
+      </div>
+      <a class="btn btn--primary btn--lg" href="app/" style="flex:none">Build my stand — free</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
+          ReviewStand
+        </a>
+        <p>Print-ready Google review stands and a private reply assistant for small businesses. Made for the people behind the counter.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="app/">Stand builder</a>
+        <a href="app/#reply">Reply assistant</a>
+        <a href="app/#scripts">Script packs</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="#how">How it works</a>
+        <a href="#formats">Print formats</a>
+        <a href="#compare">Compare platforms</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms &amp; refunds</a>
+        <a href="mailto:saemi8007@gmail.com">Contact</a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 ReviewStand. Prices in USD.</span>
+      <span>Google and Google Maps are trademarks of Google LLC. ReviewStand is not affiliated with Google.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/qrcode-generator.js"></script>
+<script src="assets/js/polar-config.js"></script>
+<script src="assets/js/stand.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>
